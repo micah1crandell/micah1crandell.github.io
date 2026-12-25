@@ -14,78 +14,39 @@
     </nav>
 
     <main class="main-content">
-        <h1>Collaborative Grids Architecture</h1>
-        <p>The Collaborative Grids feature is built on top of <strong>CloudKit</strong> and Apple's <strong>CloudKit
-                Sharing</strong> UI. This ensures secure, authenticated, and reliable synchronization across devices.
-        </p>
+        <h1>Shared Grids Reference</h1>
+        <p>How each way of sharing works, where the grid is kept, and who can open it.</p>
 
-        <h2>Network Architecture</h2>
-        <p>Unlike local peer-to-peer solutions, Control It uses a cloud-first approach:</p>
-        <ul>
-            <li><strong>Storage:</strong> Grids are stored in a custom `CollaborativeGridsZone` within your private
-                CloudKit database.</li>
-            <li><strong>Sharing:</strong> When shared, a `CKShare` record is created, granting access to invited
-                participants.</li>
-            <li><strong>Transport:</strong> All data transfer occurs over HTTPS to iCloud servers. No direct
-                device-to-device connection is required.</li>
-        </ul>
-
-        <h2>Sync Synchronization</h2>
-        <p>Changes are propagated using CloudKit Subscriptions:</p>
-        <ol>
-            <li><strong>Push:</strong> When you make a change, the app uploads the modified `CKRecord`.</li>
-            <li><strong>Notification:</strong> CloudKit sends a silent push notification to all other participants.</li>
-            <li><strong>Pull:</strong> Devices receive the notification and fetch the latest changes in the background.
-            </li>
-        </ol>
-
-        <h2>Conflict Resolution</h2>
-        <p>The system employs a <strong>Last Writer Wins (LWW)</strong> strategy for conflict resolution.</p>
-
-        <div class="card-grid">
-            <div class="card">
-                <h3>Scenario</h3>
-                <p>User A and User B edit the same button simultaneously. User A saves first. User B saves milliseconds
-                    later.</p>
-            </div>
-            <div class="card">
-                <h3>Outcome</h3>
-                <p>User B's save operation will trigger a "Server Record Changed" error. The app automatically fetches
-                    the latest server version (User A's change), re-applies User B's changes on top, and attempts to
-                    save again. If the fields overlap, User B's value will persist.</p>
-            </div>
-        </div>
-
-        <h2>Permissions & Roles</h2>
-        <p>Permissions are managed via the standard CloudKit Share options:</p>
-        <table class="reference-table">
+        <table>
             <thead>
-                <tr>
-                    <th>Permission Level</th>
-                    <th>Capabilities</th>
-                </tr>
+                <tr><th>Way to share</th><th>Where the grid goes</th><th>Cancel?</th></tr>
             </thead>
             <tbody>
-                <tr>
-                    <td><strong>Owner</strong></td>
-                    <td>Full access. Can add/remove users, stop sharing, and delete the grid.</td>
-                </tr>
-                <tr>
-                    <td><strong>Can Make Changes</strong></td>
-                    <td>Can edit, add, or remove actions. Can invite others if allowed by Owner.</td>
-                </tr>
-                <tr>
-                    <td><strong>View Only</strong></td>
-                    <td>Can use the grid (trigger actions) but cannot modify the layout or settings.</td>
-                </tr>
+                <tr><td>App Clip</td><td>Encrypted on your device, then kept online. The key is only in the link.</td><td>Yes</td></tr>
+                <tr><td>From anywhere</td><td>Google Firebase. Only people in the grid can open it, but it isn’t end-to-end
+                        encrypted.</td><td>Yes</td></tr>
+                <tr><td>In the same place</td><td>Straight between devices on your Wi-Fi</td><td>Close the room</td></tr>
+                <tr><td>Someone nearby, QR code, file, offline code</td><td>A copy goes to the other person</td><td>No</td></tr>
+                <tr><td>Open in a web browser</td><td>Stays on your device, which answers the browser</td><td>Yes</td></tr>
             </tbody>
         </table>
 
-        <h2>Requirement</h2>
-        <div class="callout warning">
-            <strong>iCloud Required:</strong> All participants must be signed into iCloud with iCloud Drive enabled to
-            join and sync shared grids.
+        <h2>Who can do what</h2>
+        <ul>
+            <li><strong>Everyone in a grid shared from anywhere</strong> can use and edit it.</li>
+            <li><strong>The owner</strong> can also remove people and let them back in.</li>
+        </ul>
+
+        <h2>If two people change the same thing</h2>
+        <p>The latest change is kept. Earlier versions stay under <strong>Recent changes</strong>, so you can go back to one.</p>
+
+        <h2>Without the internet</h2>
+        <p>You can keep using a shared grid that’s on your device. Changes sync when you’re back online.</p>
+
+        <div class="callout info">
+            <strong>No account needed:</strong> You don’t need to sign in or use iCloud to share a grid or join one.
         </div>
+
 
     </main>
     <script src="../../js/main.js"></script>

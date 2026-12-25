@@ -14,21 +14,36 @@
     </nav>
 
     <main class="main-content">
-        <h1>Deep Dive: Polling & JSON</h1>
-        <p>Static buttons are boring. Use <strong>Polling</strong> to make your interface come alive by fetching data
-            from your devices and updating your buttons in real-time.</p>
+        <h1>Deep Dive: Polling SubActions & JSON</h1>
+        <p>Use <strong>Polling SubActions</strong> to make a multistep action gather live data, transform it, and update
+            the grid tile in real time.</p>
 
         <h2>How it works</h2>
-        <p>When you enable dynamic titles on an action, Control It sends the request repeatedly at a set interval (e.g.,
-            every
-            2 seconds). It then parses the response to extract a value.</p>
+        <p>A normal tap runs the full multistep action. A polling tick only runs subActions with
+            <strong>Background Updates</strong> enabled. Those subActions can set local variables, and the multistep action
+            uses those variables for its title and color rules.</p>
+
+        <h2>Build a Live Status Tile</h2>
+        <ol>
+            <li>Create a multistep action.</li>
+            <li>Add an HTTP subAction that calls a status endpoint such as <code>/api/status</code>.</li>
+            <li>Open <strong>Enable Background Updates</strong> and turn on <strong>Background Updates</strong> for that HTTP
+                subAction.</li>
+            <li>Set <strong>Run Every</strong> to the interval you want.</li>
+            <li>Add a variable extractor named <code>device_state</code>.</li>
+            <li>Set the extractor source to <strong>Response Body</strong>, type to <strong>jsonPath</strong>, and field
+                to <code>$.state</code>.</li>
+            <li>Open <strong>Action Info</strong> &gt; <strong>Live Tile</strong>, choose <strong>Polling Subactions</strong>, and set
+                the title template to <code>Device: {{device_state}}</code>.</li>
+        </ol>
 
         <h3>Basic Parsing Modes</h3>
         <ul>
-            <li><strong>Status Code:</strong> Use the HTTP status code (e.g., 200 = Green, 500 = Red).</li>
-            <li><strong>Full Response:</strong> Display the entire body text on the button.</li>
-            <li><strong>JSON Key:</strong> Extract a specific value from a JSON response.</li>
-            <li><strong>JSON Path:</strong> Use complex queries to find data deep within the response.</li>
+            <li><strong>Raw:</strong> Save the selected response value exactly as received.</li>
+            <li><strong>Status Code:</strong> Save the HTTP status code, such as <code>200</code> or
+                <code>500</code>.</li>
+            <li><strong>JSON Path:</strong> Use complex queries to find data deep within a JSON response.</li>
+            <li><strong>Regex:</strong> Pull text out of non-JSON responses with a capture group.</li>
         </ul>
 
         <h2>Mastering JSON Paths</h2>
@@ -39,32 +54,45 @@
             <div class="card">
                 <h3>Simple Key</h3>
                 <p>JSON: <code>{"brightness": 128}</code></p>
-                <p>Path: <code>jsonKey=brightness</code></p>
+                <p>Path: <code>$.brightness</code></p>
                 <p>Result: <strong>128</strong></p>
             </div>
             <div class="card">
                 <h3>Nested Object</h3>
                 <p>JSON: <code>{"state": {"on": true}}</code></p>
-                <p>Path: <code>jsonPath=state.on</code></p>
+                <p>Path: <code>$.state.on</code></p>
                 <p>Result: <strong>true</strong></p>
             </div>
             <div class="card">
                 <h3>Arrays</h3>
                 <p>JSON: <code>{"lights": ["Red", "Blue"]}</code></p>
-                <p>Path: <code>jsonPath=lights[0]</code></p>
+                <p>Path: <code>$.lights[0]</code></p>
                 <p>Result: <strong>Red</strong></p>
             </div>
         </div>
 
+        <h2>Transform With Scripts</h2>
+        <p>Add a script as another polling subAction when the raw device value needs cleanup before display.</p>
+        <pre><code>var raw = state.get("device_state");
+var title = raw === "on" ? "Projector Ready" : "Projector Off";
+state.setLocal("tile_title", title);</code></pre>
+        <p>Use <code>{{tile_title}}</code> as the live title template.</p>
+
         <h2>Dynamic Styling</h2>
-        <p>You can change the button's background color based on the parsed value.</p>
+        <p>You can change the button's background color based on variables from polling subActions.</p>
 
         <h3>Logic Rules</h3>
         <ul>
-            <li><strong>Numeric:</strong> <code>> 50</code>, <code>< 10</code>, <code>== 100</code></li>
-            <li><strong>Text:</strong> <code>== "Running"</code>, <code>contains "Error"</code></li>
-            <li><strong>Boolean:</strong> <code>true</code> / <code>false</code></li>
+            <li><strong>Numeric:</strong> <code>{{lamp_hours}} &gt; 500</code></li>
+            <li><strong>Text:</strong> <code>{{device_state}} == running</code></li>
+            <li><strong>Contains:</strong> <code>{{last_error}} contains timeout</code></li>
         </ul>
+
+        <h2>Migration Tip</h2>
+        <p>Older HTTP dynamic title actions are automatically interpreted as polling subActions where possible. If an
+            old action used <code>statusCode</code>, <code>fullResponse</code>, <code>jsonKey=...</code>, or
+            <code>jsonPath=...</code>, Control It converts that into a local <code>poll_title</code> variable and uses
+            <code>{{poll_title}}</code> as the multistep title template.</p>
 
     </main>
     <script src="../js/main.js"></script>

@@ -14,24 +14,90 @@
     </nav>
 
     <main class="main-content">
-        <h1>Polling & Response Parsing</h1>
-        <p>Control It can periodically query any HTTP endpoint and update button states (Title, Color, On/Off) based on
-            the response.</p>
+        <h1>Polling SubActions & Response Parsing</h1>
+        <p>Control It can periodically run selected subActions inside a multistep action and update the grid tile title
+            or color from variables those subActions create.</p>
         <p><strong>Performance Note:</strong> Polling runs on a background thread. While efficient, setting very short
-            intervals (e.g., &lt; 500ms) for many buttons simultaneously can impact battery life and network
+            intervals for many buttons simultaneously can impact battery life and network
             performance.</p>
 
-        <h2>Parsing Strategy</h2>
-        <p>The app attempts to parse responses in the following order of precedence:</p>
+        <h2>How Polling Works</h2>
         <ol>
-            <li><strong>JSONPath:</strong> If the response is valid JSON and a JSONPath is provided.</li>
-            <li><strong>JSON Key:</strong> If a simple top-level key is provided.</li>
-            <li><strong>Status Code:</strong> Checks if the HTTP status code matches the rule (e.g., "200").</li>
-            <li><strong>Full Body:</strong> Checks if the raw response body exactly matches a string.</li>
+            <li>Open a multistep action.</li>
+            <li>Open <strong>Enable Background Updates</strong> and turn on <strong>Background Updates</strong> for any
+                subAction that should gather live data.</li>
+            <li>Add variable extractors to response-producing steps, or set variables in scripts with
+                <code>state.setLocal("name", value)</code>.</li>
+            <li>Use each subAction's <strong>Run Every</strong> row to choose how often it runs.</li>
+            <li>In <strong>Action Info</strong> &gt; <strong>Live Tile</strong>, choose <strong>Polling Subactions</strong>.</li>
+            <li>Use variables such as <code>{{device_state}}</code> in the title template and color rules.</li>
         </ol>
 
+        <h2>Variable Scopes</h2>
+        <table class="reference-table">
+            <thead>
+                <tr>
+                    <th>Scope</th>
+                    <th>Lifetime</th>
+                    <th>Use For</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Environment</td>
+                    <td>Saved in the active environment profile</td>
+                    <td>Hosts, ports, API tokens, venue names, and reusable constants</td>
+                </tr>
+                <tr>
+                    <td>Session</td>
+                    <td>Until cleared, app restart, or environment switch</td>
+                    <td>Temporary state shared by multiple actions</td>
+                </tr>
+                <tr>
+                    <td>Flow Local</td>
+                    <td>One multistep run or polling tick</td>
+                    <td>Live response values, formatted labels, and tile-specific state</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Extractor Types</h2>
+        <p>When a polling subAction finishes, extractors can write values to local variables.</p>
+        <ol>
+            <li><strong>Raw:</strong> Saves the selected source value as-is.</li>
+            <li><strong>JSONPath:</strong> Parses a JSON response body and extracts a nested value.</li>
+            <li><strong>Regex:</strong> Runs a regular expression and saves the first capture group.</li>
+        </ol>
+
+        <div class="example-box">
+            <p><strong>Example:</strong> An HTTP response body contains <code>{"device":{"state":"running"}}</code>.</p>
+            <pre><code>Variable: device_state
+Source: Response Body
+Type: jsonPath
+Field: $.device.state</code></pre>
+            <p>The title template can then use <code>{{device_state}}</code>.</p>
+        </div>
+
+        <h2>Script Formatting</h2>
+        <p>Scripts can read variables from earlier polling subActions and write new local variables for presentation.</p>
+        <pre><code>var state = state.get("device_state");
+var title = state === "running" ? "Device Online" : "Device Offline";
+state.setLocal("tile_title", title);</code></pre>
+        <p>Then set the live title template to <code>{{tile_title}}</code>.</p>
+
+        <h2>Live Color Rules</h2>
+        <p>Color rules can compare variables created by polling subActions:</p>
+        <pre><code>{{device_state}} == running
+{{device_state}} == error
+{{lamp_hours}} &gt; 500</code></pre>
+
+        <h2>Migration</h2>
+        <p>Older HTTP dynamic title actions are migrated into the new model when loaded. The old HTTP source becomes a
+            polling subAction, compatible parsing rules become a local <code>poll_title</code> variable, and the
+            multistep title template becomes <code>{{poll_title}}</code>. Existing color rules are preserved.</p>
+
         <h2>JSONPath Cheat Sheet</h2>
-        <p>Control It uses a standard implementation of JSONPath. Below are common patterns for extracting data:</p>
+        <p>Below are common patterns for extracting data from response bodies:</p>
         <div class="example-box">
             <p><strong>Example JSON:</strong></p>
             <pre><code class="language-json">{
