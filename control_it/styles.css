@@ -175,10 +175,18 @@ body.nav-open::before{
   .hamburger{
     display:flex;
   }
-  a{
+  .nav__links a{
     color:var(--white);
-    text-decoration:none;
   }
+}
+.legal a,.section--light .lead a{
+  text-decoration:underline;
+}
+.section--light .lead{
+  color:#4b5277;
+}
+.legal h2{
+  scroll-margin-top:5rem;
 }
 .hero{
   position:relative;

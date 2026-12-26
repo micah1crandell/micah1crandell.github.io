@@ -29,7 +29,7 @@
           <li><a href="index.html#story">What It Does</a></li>
           <li><a href="index.html#tutorials">How-Tos</a></li>
           <li><a href="index.html#faq">FAQ</a></li>
-          <li><a href="index.html#support">Support</a></li>
+          <li><a href="support.html">Support</a></li>
           <li><a href="terms.html">Terms</a></li>
           <li><a class="active" href="privacy.html">Privacy</a></li>
         </ul>
@@ -54,87 +54,91 @@
   </section>
 
   <section class="section section--light">
-    <div class="wrap">
-      <p>This Privacy Policy describes how Control-It (“App”, “we”, “us”) handles your data when you use the Control-It iOS application, website, and related services.</p>
+    <div class="wrap legal">
+      <p>This Privacy Policy describes how Control-It (“App”, “we”, “us”) handles your data when you use the Control-It app, website, and related services.</p>
 
-        <h2 class="section__title">1. Information We Collect & Store</h2>
-        <ul>
-            <li><strong>Your Grids, Actions & Connections (iCloud):</strong> Grid layouts, action steps, multistep macros, scripts, connections and display profiles sync between your devices through your private iCloud database (Apple CloudKit). We cannot read your private iCloud data.</li>
-            <li><strong>Public Profile (Sign in with Apple):</strong> If you sign in, your name (the one Apple gives us unless you change it), optional profile picture and bio, badges, who you follow, the grids you like and an Apple-issued user identifier are stored in Control-It’s public CloudKit database so other people can see who published a grid. The same name is shown in grids you share online and when you write to support. Your email address stays on your device and is not published. You can use the app without signing in.</li>
-            <li><strong>Published Grids:</strong> Grids you publish to the community catalog are stored in the public CloudKit database and can be viewed by all users, including any equipment addresses and passwords in them.</li>
-            <li><strong>Reports, Blocking &amp; Word Check:</strong> Names, bios and the text of grids you publish are checked on your device for offensive words. If you report a person or grid, the report is an email you send us. The list of people you block stays on your device.</li>
-            <li><strong>Shared Grids & App Clip Links (Cloud Firestore):</strong> When you share a grid online, its contents (including any addresses and passwords for your equipment that are in it), its change history, the display names of the people in it, and its invites are stored in Google Cloud Firestore so everyone in the grid stays up to date. Only people in the grid can open it, but it is not end-to-end encrypted, so we could technically read it. When you make an App Clip link, the grid is encrypted on your device before it is stored there, and the key is only in the link. You can cancel links and invites at any time under “Shared by you” in the Sharing screen.</li>
-            <li><strong>Device Keychain (Secure Enclave):</strong> User-provided AI API keys (Google Gemini, OpenAI, Anthropic Claude) and Apple-issued CloudKit authentication tokens are stored securely in your local iOS Keychain. API keys are never transmitted to Control-It servers.</li>
-            <li><strong>Autonomous AI Agent & Tool Context:</strong> When you interact with the built-in AI Agent or terminal AI commands, your prompts, system instructions, and necessary local diagnostic context (such as action configurations, network discovery results, or log snippets) are processed locally and sent directly via encrypted HTTPS to your selected AI provider (Google, OpenAI, or Anthropic) for model inference and function execution.</li>
-            <li><strong>Usage Telemetry & Analytics:</strong> Control-It uses a dual-track telemetry model. Basic usage metrics (action counts, trigger sources, active calendar days, streak milestones, and peak hours) are tracked locally on your device by default. If you explicitly opt-in to Analytics, anonymized usage events (such as app launches, button triggers, connection types, and error logs) and aggregate community metrics are uploaded to Firebase Analytics and Cloud Firestore.</li>
-            <li><strong>Support Communications:</strong> Messages you send through in-app support are stored in Google Cloud Firestore with your display name and basic diagnostics (device model, iOS version, app version, and how many grids and connections you have) so we can reply. If you email us, we receive your email address and message.</li>
-        </ul>
+      <h2 id="collect" class="section__title">1. Information We Collect &amp; Store</h2>
+      <ul>
+        <li><strong>Your Grids, Actions &amp; Connections (iCloud).</strong> Grid layouts, action steps, multistep macros, scripts, connections and display profiles sync between your devices through your private iCloud database (Apple CloudKit). We cannot read your private iCloud data.</li>
+        <li><strong>Your Name.</strong> The name you choose is kept on your device. It is shown to people in grids you share online or nearby, and sent with messages you write to support. You don’t need an account.</li>
+        <li><strong>Old Grid Store (Version 1.60 and Earlier).</strong> The Grid Store was removed in version 1.700. Earlier versions let you sign in with Apple to publish grids. If you did, your public profile (name, picture, bio, badges, follows, likes and an Apple-issued user identifier) and published grids are still in Control-It’s public CloudKit database. People using those versions can see them, including any equipment addresses and passwords in the grids, until you delete them.</li>
+        <li><strong>Grids Shared Online.</strong> Live collaborative grids and their change history are stored in Google Firebase (Cloud Firestore) under an anonymous Firebase account so the people you invite can edit them with you. That includes any equipment addresses and passwords in the grid. Only people in the grid can open it, but it is not end-to-end encrypted, so we could technically read it.</li>
+        <li><strong>Word Check.</strong> The name you choose is checked on your device for offensive words.</li>
+        <li><strong>App Clip Links.</strong> When you make an App Clip link, the grid is encrypted on your device before it is stored in Cloud Firestore, and the key is only in the link.</li>
+        <li><strong>Device Keychain.</strong> AI API keys, SSH keys and SSH passwords you save are kept in the iOS Keychain on your device. They are never sent to Control-It servers. An API key is only sent to the AI provider it belongs to. If you signed in to the old Grid Store, the identifier, name and email address Apple gave the app also stay there until you delete your old profile.</li>
+        <li><strong>AI Agent.</strong> When you use the AI Agent or the terminal’s AI commands, your prompts, any photo you attach, and the details needed to answer (such as action settings, network scan results or log snippets) are sent straight from your device to the AI provider you chose (Google, OpenAI or Anthropic) over HTTPS. If the agent searches the web, its search words are sent to DuckDuckGo.</li>
+        <li><strong>Voice Input.</strong> If you speak to the AI Agent, Apple’s speech recognition turns your voice into text, and Apple may process the audio on its servers. We don’t receive or keep the audio.</li>
+        <li><strong>Usage Statistics.</strong> The app counts things like actions run, active days and streaks on your device. If you turn on <strong>Share Anonymous Analytics</strong>, usage events (such as button presses, connection types and error types) and totals for community statistics are sent to Firebase Analytics and Cloud Firestore. This includes your totals so far. Your name and grids aren’t sent, and IP addresses are removed from error messages.</li>
+        <li><strong>Support Messages.</strong> Messages, photos and files you send through in-app support are stored in Google Firebase (Cloud Firestore) with your display name and basic diagnostics (device model, iOS version, app version, and how many grids and connections you have) so we can reply. If you email us, we receive your email address and message.</li>
+        <li><strong>Google Firebase.</strong> The app uses Firebase for online sharing, support and announcements. Firebase gives each installation a random identifier and receives technical details such as your IP address, app version and device type.</li>
+      </ul>
 
-        <h2 class="section__title">2. Third-Party AI Providers</h2>
-        <p>Control-It integrates with third-party Large Language Model (LLM) providers to power its autonomous AI Agent features. You supply your own API key (Bring Your Own Key):</p>
-        <ul>
-            <li><strong>Supported Providers:</strong> Google Gemini (Google LLC), OpenAI (OpenAI L.L.C.), and Anthropic Claude (Anthropic PBC).</li>
-            <li><strong>Data Processing:</strong> Prompts and tool execution parameters are transmitted directly from your device to the selected provider's official API over TLS. Your API requests are subject to the respective privacy policy and terms of service of Google, OpenAI, or Anthropic.</li>
-            <li><strong>Local Conversation Storage:</strong> Transcripts of your agent sessions are stored locally on your device (<code>agent_conversations.json</code>) and can be cleared or deleted in-app at any time.</li>
-        </ul>
+      <h2 id="section-2" class="section__title">2. Third-Party AI Providers</h2>
+      <p>Control-It integrates with third-party Large Language Model (LLM) providers to power its autonomous AI Agent features. You supply your own API key (Bring Your Own Key):</p>
+      <ul>
+        <li><strong>Supported Providers:</strong> Google Gemini (Google LLC), OpenAI (OpenAI L.L.C.), and Anthropic Claude (Anthropic PBC).</li>
+        <li><strong>Data Processing:</strong> Prompts and tool execution parameters are transmitted directly from your device to the selected provider's official API over TLS. Your API requests are subject to the respective privacy policy and terms of service of Google, OpenAI, or Anthropic.</li>
+        <li><strong>Local Conversation Storage:</strong> Transcripts of your agent sessions are stored locally on your device (<code>agent_conversations.json</code>) and can be cleared or deleted in-app at any time.</li>
+      </ul>
 
-        <h2 class="section__title">3. Local Network & Device Discovery</h2>
-        <p>The LAN Scanner feature probes your local Wi-Fi / IP subnet (using Arp, ICMP, and port sockets) and queries an embedded IEEE OUI database to discover local hardware, IP addresses, MAC addresses, and open ports for device control. Local network scanning requires your explicit iOS Local Network privacy permission. All scan results are processed on-device and are never uploaded to external servers.</p>
+      <h2 id="section-3" class="section__title">3. Local Network &amp; Device Discovery</h2>
+      <p>The LAN Scanner feature probes your local Wi-Fi / IP subnet (using ARP, ICMP and port checks) and queries an embedded IEEE OUI database to discover local hardware, IP addresses, MAC addresses, and open ports for device control. Local network scanning requires your explicit iOS Local Network privacy permission. Scan results are processed on your device. They only leave it if you ask the AI Agent about your network, which sends them to your AI provider.</p>
 
-        <h2 class="section__title">4. What We Don’t Collect</h2>
-        <p>We do not collect account passwords, contacts, precise location, or the advertising identifier (IDFA). Location permission is used only on your device to read the current Wi‑Fi network name for device discovery, and is never uploaded. Control-It contains no advertising SDKs, does not track you across third-party apps or websites, and never sells your personal data.</p>
+      <h2 id="section-4" class="section__title">4. What We Don’t Collect</h2>
+      <p>We do not collect account passwords, contacts, precise location, or the advertising identifier (IDFA). Location permission is used only on your device to read the current Wi-Fi network name for device discovery, and is never uploaded. Control-It contains no advertising SDKs, does not track you across other companies’ apps or websites, and never sells your personal data.</p>
 
-        <h2 class="section__title">5. How We Use Your Data</h2>
-        <ul>
-            <li>To sync your control grids and actions across devices you own (via Apple CloudKit).</li>
-            <li>To enable real-time grid co-editing with other users you designate.</li>
-            <li>To execute natural language instructions, automated macro building, and network troubleshooting via your chosen AI provider.</li>
-            <li>To display local usage statistics, streaks, and personal control recaps.</li>
-            <li>To debug app errors and improve reliability (when optional Firebase Analytics is enabled).</li>
-            <li>To respond to support emails and technical inquiries.</li>
-        </ul>
+      <h2 id="section-5" class="section__title">5. How We Use Your Data</h2>
+      <ul>
+        <li>To sync your control grids and actions across devices you own (via Apple CloudKit).</li>
+        <li>To enable real-time grid co-editing with other users you designate.</li>
+        <li>To execute natural language instructions, automated macro building, and network troubleshooting via your chosen AI provider.</li>
+        <li>To display local usage statistics, streaks, and personal control recaps.</li>
+        <li>To find errors and improve reliability (when you share analytics).</li>
+        <li>To respond to support emails and technical inquiries.</li>
+      </ul>
 
-        <h2 class="section__title">6. Legal Bases (GDPR / UK GDPR)</h2>
-        <p>If you reside in the EU/EEA or UK, we rely on these legal bases:</p>
-        <ul>
-            <li><strong>Performance of a contract</strong> — to provide the App and perform network actions you configure;</li>
-            <li><strong>Legitimate interest</strong> — to maintain, protect, and optimize the App;</li>
-            <li><strong>Consent</strong> — when you opt in to optional Firebase Analytics or grant Local Network permissions.</li>
-        </ul>
+      <h2 id="section-6" class="section__title">6. Legal Bases (GDPR / UK GDPR)</h2>
+      <p>If you reside in the EU/EEA or UK, we rely on these legal bases:</p>
+      <ul>
+        <li><strong>Performance of a contract</strong> — to provide the App and perform network actions you configure;</li>
+        <li><strong>Legitimate interest</strong> — to maintain, protect, and optimize the App;</li>
+        <li><strong>Consent</strong> — when you choose to share analytics or allow a permission such as Local Network.</li>
+      </ul>
 
-        <h2 class="section__title">7. CCPA / CPRA Notices (California)</h2>
-        <p>We do not “sell” or “share” personal information as defined by the CCPA/CPRA. California residents may request disclosure or deletion of personal data by emailing <a href="mailto:micahcrandell.dev@gmail.com">micahcrandell.dev@gmail.com</a>.</p>
+      <h2 id="section-7" class="section__title">7. CCPA / CPRA Notices (California)</h2>
+      <p>We do not “sell” or “share” personal information as defined by the CCPA/CPRA. California residents may request disclosure or deletion of any personal data by emailing <a href="mailto:micahcrandell.dev@gmail.com">micahcrandell.dev@gmail.com</a>.</p>
 
-        <h2 class="section__title">8. Children’s Privacy</h2>
-        <p>The Service is not directed to children under 13. We do not knowingly collect personal data from children. If you believe a child has provided us data, contact us for prompt deletion.</p>
+      <h2 id="section-8" class="section__title">8. Children’s Privacy</h2>
+      <p>The Service is not directed to children under 13. We do not knowingly collect personal data from children. If you believe a child has provided us data, contact us for prompt deletion.</p>
 
-        <h2 class="section__title">9. Data Security</h2>
-        <p>Data in transit is encrypted via TLS/HTTPS. AI API keys are secured in the iOS Keychain. iCloud content is encrypted by Apple's CloudKit infrastructure. To keep misuse out, Apple confirms to Firebase that requests for shared grids, links and support come from the real Control-It app. This doesn’t identify you. While no transmission is 100% secure, we implement industry-standard safeguards.</p>
+      <h2 id="section-9" class="section__title">9. Data Security</h2>
+      <p>Data in transit is encrypted via TLS/HTTPS. AI API keys are kept in the iOS Keychain. iCloud content is encrypted by Apple's CloudKit infrastructure. To keep misuse out, Apple confirms to Firebase that requests for shared grids, links and support come from the real Control-It app. This doesn’t identify you. While no transmission is 100% secure, we implement industry-standard safeguards.</p>
 
-        <h2 class="section__title">10. Data Retention & Deletion</h2>
-        <ul>
-            <li><strong>Shared Grids & App Clip Links:</strong> Cancelling an App Clip link deletes its grid from our servers. A grid shared online, and its change history, stay stored after people leave it, but nobody can open it once everyone has left. Links and invites that have run out stop working. The app deletes them 30 days later, the next time you open it (for invites, the next time you view them). Invites that someone in the grid joined with are kept. To have a shared grid deleted, email us.</li>
-            <li><strong>Public Profile &amp; Published Grids:</strong> Kept until you remove them, delete your account in the app or ask us to remove them. Signing out doesn’t delete them.</li>
-            <li><strong>Support Chats:</strong> Kept so we can follow up. Email us to have them deleted.</li>
-            <li><strong>CloudKit Content:</strong> Retained in your iCloud container until deleted in-app or via your Apple ID account.</li>
-            <li><strong>AI Keys & Conversations:</strong> Saved locally on your device; removed when you delete the app or clear history in-app.</li>
-            <li><strong>Local Telemetry:</strong> Managed locally in iOS app storage and cleared upon app uninstallation.</li>
-        </ul>
+      <h2 id="deletion" class="section__title">10. Data Retention &amp; Deletion</h2>
+      <ul>
+        <li><strong>CloudKit Content:</strong> Retained in your iCloud container until deleted in-app or via your Apple ID account.</li>
+        <li><strong>Old Grid Store Profiles &amp; Grids:</strong> Kept until you delete them in the app or ask us to. Removing the app doesn’t delete them.</li>
+        <li><strong>Collaborative Grids &amp; Support Chats (Firebase):</strong> A shared grid and its change history stay stored after people leave it, but nobody can open it once everyone has left. Support chats are kept so we can follow up, and clearing a chat in the app only hides it. Email us to have either deleted.</li>
+        <li><strong>App Clip Links (Firebase):</strong> Cancelling a link deletes its grid from our servers. Links and invites that have run out stop working. The app deletes them 30 days later, the next time you open it (for invites, the next time you view them). Invites that someone in the grid joined with are kept.</li>
+        <li><strong>AI Keys &amp; Conversations:</strong> Conversations stay on your device until you delete them or the app. iOS can keep Keychain items after an app is deleted, so clear your AI keys first if you don’t want them kept.</li>
+        <li><strong>Usage Statistics on Your Device:</strong> Deleted with the app.</li>
+      </ul>
 
-        <h2 class="section__title">11. Your Rights & Choices</h2>
-        <ul>
-            <li><strong>Analytics Opt-Out:</strong> Toggle optional telemetry on/off at any time in <strong>Settings → Usage & Analytics</strong>.</li>
-            <li><strong>Delete Your Account:</strong> Go to <strong>Home → your photo → Delete Account</strong>. Deletes your profile, picture, published grids, follows, likes and messages, cancels your App Clip links and takes you out of grids shared online. Your grids on this device stay. Copies other people saved, grids shared with older app versions, the change history of shared grids and support chats aren’t deleted. Email us about support chats and change history.</li>
-            <li><strong>Sign in with Apple:</strong> Stop using it for Control-It in <strong>iOS Settings → your name → Sign in with Apple</strong>.</li>
-            <li><strong>AI Key Management:</strong> Add, change, or clear your AI provider keys in <strong>Settings → AI Agent</strong>.</li>
-            <li><strong>Local Network Access:</strong> Manage local network permissions in <strong>iOS Settings → Privacy & Security → Local Network → Control-It</strong>.</li>
-        </ul>
+      <h2 id="choices" class="section__title">11. Your Rights &amp; Choices</h2>
+      <ul>
+        <li><strong>Analytics:</strong> Turn <strong>Settings → Share Anonymous Analytics</strong> on or off at any time.</li>
+        <li><strong>Delete an Old Store Profile:</strong> Go to <strong>Home → your photo → Delete Old Profile</strong>. It appears if you signed in on this device with an earlier version, and deletes your public profile, published grids, follows, likes and store messages. Your grids on this device stay, and so do copies other people saved. If you still use version 1.60 or earlier, update first. If you don’t see the button, email us.</li>
+        <li><strong>Shared Grids &amp; App Clip Links:</strong> Leave a shared grid, or cancel a link, at any time in the app. Email us to have support chats or a shared grid’s change history deleted.</li>
+        <li><strong>Sign in with Apple:</strong> Stop using it for Control-It in <strong>iOS Settings → your name → Sign in with Apple</strong>.</li>
+        <li><strong>AI Key Management:</strong> Add, change or clear your AI provider keys in <strong>AI Agent Settings</strong>, which opens from the AI Agent and the terminal.</li>
+        <li><strong>Local Network Access:</strong> Manage local network permissions in <strong>iOS Settings → Privacy &amp; Security → Local Network → Control-It</strong>.</li>
+      </ul>
 
-        <h2 class="section__title">12. Changes to This Policy</h2>
-        <p>We may revise this Policy periodically. Material updates will be posted within the App and on our documentation website at least 14 days before taking effect.</p>
+      <h2 id="section-12" class="section__title">12. Changes to This Policy</h2>
+      <p>We may revise this Policy periodically. Material updates will be posted within the App and on our documentation website at least 14 days before taking effect.</p>
 
-        <h2 class="section__title">13. Contact</h2>
-        <p>Email privacy questions to <a href="mailto:micahcrandell.dev@gmail.com?subject=Privacy%20Question">micahcrandell.dev@gmail.com</a>.</p>
+      <h2 id="contact" class="section__title">13. Contact</h2>
+      <p>Email privacy questions to <a href="mailto:micahcrandell.dev@gmail.com?subject=Privacy%20Question">micahcrandell.dev@gmail.com</a>.</p>
     </div>
   </section>
 
@@ -145,7 +149,7 @@
         <ul class="footer__links">
           <li><a class="active" href="privacy.html">Privacy</a></li>
           <li><a href="terms.html">Terms</a></li>
-          <li><a href="mailto:micahcrandell.dev@gmail.com">Support</a></li>
+          <li><a href="support.html">Support</a></li>
         </ul>
       </nav>
     </div>

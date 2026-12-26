@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Shop (Community) - Control It</title>
+    <title>The Grid Store Was Removed - Control It</title>
     <link rel="stylesheet" href="../../css/style.css">
 </head>
 
@@ -14,43 +14,28 @@
     </nav>
 
     <main class="main-content">
-        <h1>The Shop (Community Marketplace)</h1>
-        <p>The Shop is a centralized repository where users can publish, discover, and download community-created grids.
-            It allows you to share your work or quickly bootstrap a new control surface.</p>
+        <h1>The Grid Store Was Removed</h1>
+        <p>Version 1.700 removed the Grid Store (also called the Shop), public profiles and the inbox. Grids you already saved
+            stay on your device.</p>
 
-        <h2>Search & Discovery</h2>
-        <p>The Shop uses CloudKit's query capabilities to help you find content.</p>
-        <div class="feature-grid">
-            <div class="feature-item">
-                <strong>Cloud Search</strong>
-                <p>Search queries are sent to the server to find matching Titles. The search supports prefix matching
-                    (e.g. "Stream" matches "StreamDeck").</p>
-            </div>
-            <div class="feature-item">
-                <strong>Categories</strong>
-                <p>Grids are organized into manually selected categories like Home, Work, Audio, Video, Lighting, and
-                    MIDI.</p>
-            </div>
-        </div>
-
-        <h2>Grid Validation</h2>
-        <p>To ensure a healthy ecosystem, uploads are validated client-side:</p>
+        <h2>Delete your old profile and published grids</h2>
+        <p>If you signed in to the store, people using older versions can still see your profile and the grids you published.
+            To delete them:</p>
         <ol>
-            <li><strong>Size Check:</strong> Grids must be under <strong>1MB</strong> in size. This limit ensures fast
-                downloads for everyone. Large embedded images are the most common cause of hitting this limit.</li>
-            <li><strong>Format:</strong> The grid must be a valid exportable entity (JSON structure).</li>
+            <li>Update Control-It on the device you signed in on.</li>
+            <li>Go to <strong>Home</strong> and tap your photo.</li>
+            <li>Tap <strong>Delete Old Profile</strong>.</li>
         </ol>
-
+        <p>Copies other people saved aren’t deleted. If you don’t see the button, email
+            <a href="mailto:micahcrandell.dev@gmail.com">micahcrandell.dev@gmail.com</a>.</p>
         <div class="callout warning">
-            <strong>Security Note:</strong> The app does <strong>not</strong> modify your grid data during upload. Any
-            API keys, passwords, or personal IPs included in your actions <strong>will be published</strong>. Always
-            review your grid before uploading.
+            <strong>Published a password?</strong> If a grid you published had a password or token in it, change it on your
+            equipment.
         </div>
 
-        <h2>Versioning</h2>
-        <p>The Shop infrastructure supports versioning, allowing creators to push updates to their grids without
-            breaking existing downloads.</p>
-
+        <h2>Share a grid now</h2>
+        <p>Send a link, show a QR code, share with someone nearby, or use a grid together. See
+            <a href="../../tutorials/collaborative_tutorial.html">Sharing Grids</a>.</p>
     </main>
     <script src="../../js/main.js"></script>
 </body>

@@ -97,7 +97,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 <li><a href="${rootPath}tutorials/midi_studio_tutorial.html" class="nav-link">MIDI Studio Setup</a></li>
                 <li><a href="${rootPath}tutorials/polling_tutorial.html" class="nav-link">Deep Dive: Polling</a></li>
                 <li><a href="${rootPath}tutorials/collaborative_tutorial.html" class="nav-link">Sharing Grids</a></li>
-                <li><a href="${rootPath}tutorials/shop_tutorial.html" class="nav-link">Publishing to Shop</a></li>
                 <li><a href="${rootPath}tutorials/http_server_tutorial.html" class="nav-link">HTTP Server Engine</a></li>
                 <li><a href="${rootPath}tutorials/midi_engine_tutorial.html" class="nav-link">MIDI Engine</a></li>
                 <li><a href="${rootPath}tutorials/web_bridge_tutorial.html" class="nav-link">Web Bridge Setup</a></li>
@@ -127,7 +126,6 @@ document.addEventListener('DOMContentLoaded', () => {
             </a>
             <ul class="submenu">
                 <li><a href="${rootPath}reference/features/collaborative.html" class="nav-link">Shared Grids</a></li>
-                <li><a href="${rootPath}reference/features/shop.html" class="nav-link">The Shop</a></li>
                 <li><a href="${rootPath}reference/features/polling.html" class="nav-link">Polling & Regex</a></li>
             </ul>
 
@@ -148,6 +146,9 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="nav-section-title">Support</div>
             <a href="${rootPath}support/troubleshooting.html" class="nav-link">
                 <span>Troubleshooting</span>
+            </a>
+            <a href="${rootPath}reference/features/shop.html" class="nav-link">
+                <span>Old Grid Store</span>
             </a>
         </div>
         `;

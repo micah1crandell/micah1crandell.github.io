@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <title>Control-It • Support</title>
+  <meta name="description"
+        content="Get help with Control-It: contact details and answers to common problems.">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+
+<body data-page="support">
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a href="index.html" class="brand" aria-label="Control-It Home">
+        <span class="brand__logo">‹CI›</span><span class="sr-only">Control-It</span>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav__links" id="navLinks">
+          <li><a href="index.html#story">What It Does</a></li>
+          <li><a href="index.html#tutorials">How-Tos</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a class="active" href="support.html">Support</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Toggle navigation"
+          aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="min-height:40vh">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <h1>Support</h1>
+      <p class="lead">Help with Control-It for iPhone and iPad.</p>
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="wrap legal">
+      <h2 class="section__title">Contact</h2>
+      <p style="text-align:center">Email <a href="mailto:micahcrandell.dev@gmail.com?subject=Control-It%20Support">micahcrandell.dev@gmail.com</a>, Monday–Friday, 9 AM – 5 PM MST.<br>
+        You can also write from the app: <strong>Settings → Feedback &amp; Support</strong>.</p>
+      <p style="text-align:center">Please include your iPhone or iPad model, your iOS version, your app version (at the bottom of Settings) and what you were trying to control.</p>
+
+      <h2 class="section__title">Common Questions</h2>
+      <div class="faq">
+        <details class="faq__item" open>
+          <summary>The app can’t find my equipment</summary>
+          <p>Connect your device to the same network as the equipment. Then open <strong>iOS Settings → Privacy &amp; Security → Local Network</strong> and turn on Control-It.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Companion doesn’t connect</summary>
+          <p>The Companion tab needs Control-It 1.700 or newer and Companion 4.1 or newer. Check that Companion is running and that a web browser on your phone can open its address, for example <code>http://192.168.1.50:8000</code>.</p>
+        </details>
+        <details class="faq__item">
+          <summary>An invite or link won’t open</summary>
+          <p>It may have run out or been cancelled. Check your internet connection, then ask for a new one.</p>
+        </details>
+        <details class="faq__item">
+          <summary>How do I back up my grids?</summary>
+          <p>Your grids sync through your private iCloud database. You can also export them to a file at any time.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Where did the Grid Store go?</summary>
+          <p>It was removed in version 1.700. Grids you already saved stay on your device. If you signed in to the store, you can delete your old profile and published grids: update the app, then go to <strong>Home → your photo → Delete Old Profile</strong>. If you don’t see it, email us.</p>
+        </details>
+        <details class="faq__item">
+          <summary>How do I delete my data?</summary>
+          <p>See <a href="privacy.html#deletion">Data Retention &amp; Deletion</a> and <a href="privacy.html#choices">Your Rights &amp; Choices</a> in the privacy policy, or email us.</p>
+        </details>
+      </div>
+      <p style="text-align:center;margin-top:2rem"><a href="docs/index.html">Documentation</a> · <a href="docs/support/troubleshooting.html">Troubleshooting</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>© 2026 Micah Crandell</p>
+      <nav aria-label="Legal">
+        <ul class="footer__links">
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a class="active" href="support.html">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
